@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About | Privacy-Preserving AML Framework</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+                url("/static/about.jpg") no-repeat center center/cover;
+            padding: 50px 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(14px);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            animation: slideUp 1.2s ease;
+        }
+
+        h1 {
+            font-size: 38px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        h1 span {
+            color: #00ffd5;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 26px;
+            margin-top: 35px;
+            margin-bottom: 12px;
+            color: #ffce54;
+        }
+
+        p {
+            font-size: 16.5px;
+            line-height: 1.9;
+            margin-bottom: 18px;
+            opacity: 0.95;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .highlight {
+            color: #00ffd5;
+            font-weight: 600;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 38px;
+            font-size: 17px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: #fff;
+            transition: all 0.4s ease;
+        }
+
+        .btn-home {
+            background: linear-gradient(135deg, #ff8a00, #ff3d00);
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.04);
+            box-shadow: 0 18px 45px rgba(0,0,0,0.6);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        🧠 <span>Privacy-Preserving</span> Machine Learning Framework <br>
+        for <span>Robust Anti-Money Laundering</span>
+    </h1>
+
+    <p class="subtitle">
+        🔐 Secure, Explainable and Privacy-Aware AML Risk Detection System
+    </p>
+
+    <h2>📌 About Anti-Money Laundering (AML)</h2>
+    <p>
+        Anti-Money Laundering (AML) refers to the process of identifying, monitoring,
+        and preventing financial transactions that may be linked to illegal activities.
+        Financial institutions are required to assess transaction risk and flag
+        suspicious behavior for further investigation.
+    </p>
+
+    <h2>🤖 Machine Learning in AML</h2>
+    <p>
+        Traditional AML systems rely on fixed rules and thresholds, which often lead to
+        excessive false positives. Machine Learning provides a data-driven approach by
+        learning patterns from historical transaction records.
+    </p>
+    <p>
+        In this project, a <span class="highlight">Random Forest classifier</span> is used
+        to estimate the probability of money laundering based on transaction characteristics.
+    </p>
+
+    <h2>🔐 Privacy-Preserving Design</h2>
+    <p>
+        Since financial data is highly sensitive, this framework integrates privacy-preserving
+        techniques to ensure confidentiality during both data processing and prediction.
+    </p>
+    <ul>
+        <li>🔒 Sender and receiver account numbers are anonymized using cryptographic hashing</li>
+        <li>📉 Differential Privacy is applied to transaction amounts to prevent data leakage</li>
+        <li>🛡 Raw personal data is never displayed or stored in the user interface</li>
+    </ul>
+
+    <h2>🕵️ Transaction Risk Assessment Process</h2>
+    <p>
+        When a transaction is submitted, the system first checks whether similar anonymized
+        transactions exist in the historical dataset. If found, historical laundering
+        statistics are used to compute risk.
+    </p>
+    <p>
+        If no historical match is available, the transaction is evaluated using the trained
+        machine learning model. A probabilistic risk score is generated and combined with
+        amount-based risk scaling to improve decision reliability.
+    </p>
+
+    <h2>📊 Risk Scoring & Decision Support</h2>
+    <p>
+        Each transaction is assigned a <span class="highlight">risk score between 0 and 100</span>,
+        categorized as Low, Medium, or High Risk. Visual indicators and recommendations help
+        analysts decide whether a transaction should be flagged for AML review.
+    </p>
+
+    <h2>✅ System Objectives</h2>
+    <ul>
+        <li>✔ Detect potentially suspicious financial transactions</li>
+        <li>✔ Preserve user privacy through anonymization techniques</li>
+        <li>✔ Provide explainable and transparent AML decisions</li>
+        <li>✔ Support compliance with data protection standards</li>
+    </ul>
+
+    <div class="btn-group">
+        <button class="btn btn-home" onclick="location.href='/'">
+            🏠 Go to Home
+        </button>
+        
+    </div>
+
+</div>
+
+</body>
+</html>

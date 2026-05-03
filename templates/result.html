@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Transaction Result | Privacy-Preserving AML</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+        linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.85)),
+        url("/static/result.jpg") no-repeat center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:16px;
+    color:#fff;
+}
+
+.wrapper{
+    width:950px;
+}
+
+h1{
+    text-align:center;
+    font-size:34px;
+    margin-bottom:6px;
+}
+
+.status{
+    text-align:center;
+    font-size:24px;
+    font-weight:600;
+    margin-top:6px;
+}
+
+.safe{color:#22c55e;}
+.medium{color:#facc15;}
+.risk{color:#f87171;}
+
+.suggestion{
+    text-align:center;
+    font-size:18px;
+    margin-top:4px;
+    margin-bottom:18px;
+    color:#e5e7eb;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+}
+
+.card{
+    background:linear-gradient(
+        180deg,
+        rgba(15,23,42,.88),
+        rgba(2,6,23,.92)
+    );
+    backdrop-filter:blur(18px);
+    border-radius:18px;
+    padding:22px 26px;
+    border:1px solid rgba(34,211,238,.25);
+}
+
+.details p{
+    font-size:18px;
+    margin:8px 0;
+    color:#f1f5f9;
+}
+
+.chart-box{
+    text-align:center;
+}
+
+.chart-box h3{
+    font-size:18px;
+    margin-bottom:8px;
+    color:#e2e8f0;
+}
+
+.chart-wrap{
+    width:220px;
+    height:220px;
+    margin:auto;
+}
+
+canvas{
+    width:100%!important;
+    height:100%!important;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin-top:20px;
+}
+
+.btn{
+    padding:12px 30px;
+    border-radius:25px;
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:500;
+    color:#fff;
+}
+
+.btn-detect{
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+}
+
+.btn-home{
+    background:linear-gradient(135deg,#ff8a00,#ff3d00);
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <h1>📊 Transaction Analysis Result</h1>
+
+    {% if risk_level=="High Risk" %}
+        <div class="status risk">🚨 High Risk Transaction</div>
+    {% elif risk_level=="Medium Risk" %}
+        <div class="status medium">⚠️ Medium Risk Transaction</div>
+    {% else %}
+        <div class="status safe">✅ Low Risk Transaction</div>
+    {% endif %}
+
+    <div class="suggestion">💡 {{ suggestion }}</div>
+
+    <div class="cards">
+
+        <!-- LEFT CARD -->
+        <div class="card">
+            <div class="details">
+                <p><b>Sender:</b> {{ sender }}</p>
+                <p><b>Receiver:</b> {{ receiver }}</p>
+                <p><b>Amount:</b> ₹{{ amount }}</p>
+
+                {% if total_txns %}
+                    <p><b>Total Transactions:</b> {{ total_txns }}</p>
+                {% endif %}
+
+                <p><b>Risk Score:</b> {{ risk_score }}%</p>
+            </div>
+        </div>
+
+        <!-- RIGHT CARD -->
+        <div class="card chart-box">
+            <h3>📈 Laundering vs Normal (%)</h3>
+            <div class="chart-wrap">
+                <canvas id="riskChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="buttons">
+        <button class="btn btn-detect" onclick="location.href='/check'">🔍 Detect Again</button>
+        <button class="btn btn-home" onclick="location.href='/'">🏠 Home</button>
+    </div>
+
+</div>
+
+<script>
+new Chart(document.getElementById("riskChart"),{
+    type:"pie",
+    data:{
+        labels:[
+            "Laundering ({{ laundering_percent }}%)",
+            "Normal ({{ normal_percent }}%)"
+        ],
+        datasets:[{
+            data:[{{ laundering_percent }}, {{ normal_percent }}],
+            backgroundColor:["#f87171","#22c55e"],
+            borderWidth:0
+        }]
+    },
+    options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        plugins:{
+            legend:{
+                position:"bottom",
+                labels:{
+                    color:"#e5e7eb",
+                    font:{size:14}
+                }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Check Laundering</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* Background with image + dark overlay */
+body{
+    height:100vh;
+    background:
+        linear-gradient(rgba(2,6,23,0.85), rgba(0,8,20,0.9)),
+        url("/static/detect.jpg") center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#f8fafc;
+}
+
+/* Card — professional & elevated */
+.card{
+    width:680px;
+    padding:55px 60px;
+    background: linear-gradient(180deg, #0f172a, #020617);
+    border-radius:24px;
+    border:1px solid rgba(34,211,238,0.35);
+
+    box-shadow:
+        0 50px 120px rgba(0,0,0,1),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+/* Glow + lift */
+.card:hover,
+.card:focus-within{
+    transform: translateY(-10px);
+    border-color:#22d3ee;
+    box-shadow:
+        0 0 0 1px rgba(34,211,238,0.7),
+        0 0 60px rgba(34,211,238,0.45),
+        0 60px 140px rgba(0,0,0,1);
+}
+
+/* Title */
+h2{
+    text-align:center;
+    margin-bottom:35px;
+    font-weight:600;
+    letter-spacing:.3px;
+}
+
+/* Inputs — inner layer */
+input{
+    width:100%;
+    padding:16px 18px;
+    margin-bottom:22px;
+
+    background: linear-gradient(180deg, #020617, #000814);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:14px;
+
+    color:#f8fafc;
+    font-size:15px;
+
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.9);
+    transition:all .25s ease;
+}
+
+input::placeholder{
+    color:#94a3b8;
+}
+
+input:hover{
+    border-color:#22d3ee;
+}
+
+input:focus{
+    outline:none;
+    border-color:#22d3ee;
+    box-shadow:
+        inset 0 2px 6px rgba(0,0,0,0.9),
+        0 0 0 2px rgba(34,211,238,.25);
+}
+
+/* Buttons */
+button{
+    width:100%;
+    padding:16px;
+    border-radius:14px;
+    border:none;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all .3s ease;
+}
+
+/* Analyze */
+button[type="submit"]{
+    margin-top:10px;
+    background:linear-gradient(135deg,#2563eb,#22d3ee);
+    color:#fff;
+}
+
+button[type="submit"]:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 40px rgba(34,211,238,.5);
+}
+
+/* Back */
+.back-btn{
+    margin-top:18px;
+    background:transparent;
+    color:#cbd5f5;
+    border:1px solid rgba(255,255,255,0.25);
+}
+
+.back-btn:hover{
+    background:rgba(255,255,255,0.08);
+    transform:translateY(-3px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>🕵️ Check Transaction</h2>
+
+    <form action="/result" method="post">
+        <input name="sender" placeholder="Sender Account" required>
+        <input name="receiver" placeholder="Receiver Account" required>
+        <input name="amount" type="number" step="0.01" placeholder="Transaction Amount" required>
+
+        <button type="submit">Analyze Transaction</button>
+    </form>
+
+    <button class="back-btn" onclick="location.href='/'">⬅ Back</button>
+</div>
+
+</body>
+</html>
